@@ -14,7 +14,7 @@ were offline when it was made. Server-side only: players do not need to install 
 
 ## Install
 
-Put `ServerwideWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
+Put `ServerwideWaypoints_<version>.zip` into the server's `Mods` folder and restart.
 
 ## Compatibility
 

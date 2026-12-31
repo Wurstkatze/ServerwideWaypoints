@@ -1,7 +1,7 @@
 # Serverwide Waypoints: developer notes
 
 Server-side Vintage Story mod (1.22.x) that shows every waypoint to every player.
-Documentation lives here, not in code comments. This folder is gitignored.
+Documentation lives here, not in code comments.
 
 ## Idea
 
@@ -43,8 +43,9 @@ waypoint is not changed. With `ShareDeathMarkers: false`, only the player who di
 
 **Sending.** `QueueBroadcast` updates everybody once on the next tick, however many changes happened in this one.
 
-**Audit log.** `LogChange` runs before an edit and logs the old state as a `/waypoint addati ...` command, enough
-to recreate a waypoint that was changed or deleted by mistake.
+**Audit log.** Written to `server-audit.log` in the server's `Logs` folder, not to `server-main.log`. Only edits and
+deletions are logged, not new waypoints. `LogChange` runs before an edit and logs the old state as a
+`/waypoint addati ...` command, enough to recreate a waypoint that was changed or deleted by mistake.
 
 ## Patches
 
@@ -78,6 +79,6 @@ A config file that can't be read is left alone so the admin can fix the typo. De
 
 ## Build
 
-Both scripts need the .NET 10 SDK and `VINTAGE_STORY` pointing to the game folder. `build.bat` falls back to
-`%APPDATA%\Vintagestory`. The result is `dist/ServerwideWaypoints_<version>.zip`.
-`build.bat` reads the version from `modinfo.json`; in `build.sh` it is hardcoded and has to be updated too.
+`build.bat` needs the .NET 10 SDK and `VINTAGE_STORY` pointing to the game folder. If that is not set, it uses
+`%APPDATA%\Vintagestory`. The version comes from `modinfo.json`, the result is
+`dist/ServerwideWaypoints_<version>.zip`.
