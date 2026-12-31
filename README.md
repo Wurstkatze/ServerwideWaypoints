@@ -14,8 +14,20 @@ were offline when it was made. Server-side only: players do not need to install 
 - Waypoints keep their original owner in the savegame. Remove the mod and everyone has their own back.
 
 ## Install
-Put `CommunalWaypoints_1.0.0.zip` into the server's `Mods` folder and restart.
+Put `CommunalWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
 Remove Waypoint Together (Reborn) from the server and from all clients, otherwise it keeps making copies.
+
+## Compatibility
+**[Auto Map Markers](https://mods.vintagestory.at/automapmarkers)** (tested with 5.0.3) works together with this mod:
+
+- Markers it creates are shared with everyone, like any other waypoint.
+- It does not create a marker if any player already has a matching one nearby, even if that player is offline.
+  On its own, it only checks the waypoints of the player who triggered it.
+- Its "delete nearest marker" removes the nearest marker on the shared map, no matter who created it.
+- All players should use the same marker names, icons and colors. It only treats two markers as the same if
+  all three match, so different settings lead to duplicates.
+
+**Waypoint Together (Reborn)** should be removed, see Install.
 
 ## Config
 `ModConfig/CommunalWaypoints.json`: set `ShareDeathMarkers` to `false` to keep death markers private.

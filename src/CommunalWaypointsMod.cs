@@ -26,6 +26,7 @@ public class CommunalWaypointsMod : ModSystem
 
         harmony = new Harmony(HarmonyId);
         harmony.PatchAll(typeof(CommunalWaypointsMod).Assembly);
+        AutoMapMarkersCompat.Apply(api, harmony);
 
         api.Logger.Notification("[CommunalWaypoints] Active: all waypoints are shared with all players.");
     }

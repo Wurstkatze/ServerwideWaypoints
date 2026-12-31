@@ -54,7 +54,7 @@ public class SharedMap
         {
             if (IsDeathMarker(wp))
             {
-                if (config.ShareDeathMarkers || wp.OwningPlayerUid == player.PlayerUID) visible.Add(wp);
+                if (IsShared(wp) || wp.OwningPlayerUid == player.PlayerUID) visible.Add(wp);
             }
             else if (seen.Add(Key(wp)))
             {
@@ -64,6 +64,8 @@ public class SharedMap
 
         return visible;
     }
+
+    public bool IsShared(Waypoint wp) => config.ShareDeathMarkers || !IsDeathMarker(wp);
 
     /// <summary>
     /// The waypoint plus all its copies. Copies (same block, same name) exist when players used a mod
