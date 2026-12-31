@@ -1,0 +1,14 @@
+{
+  "type": "code",
+  "modid": "communalwaypoints",
+  "name": "Communal Waypoints",
+  "authors": ["wurst"],
+  "version": "1.0.0",
+  "description": "One shared map: every waypoint is saved on the server and shown to every player. Server-side only.",
+  "side": "Server",
+  "requiredOnClient": false,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "1.22.0"
+  }
+}
