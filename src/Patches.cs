@@ -11,14 +11,11 @@ using Vintagestory.GameContent;
 
 namespace ServerwideWaypoints;
 
-/// <summary>Replaces the "only your own waypoints" parts of the game's server-side waypoint code.</summary>
 [HarmonyPatch(typeof(WaypointMapLayer))]
 public static class Patches
 {
-    // With maps disabled, let the original run: it answers "Maps are disabled on this server"
     private static bool MapDisabled(ICoreAPI api) => !api.World.Config.GetBool("allowMap", true);
 
-    /// <summary>A player opened or moved their map, also happens right after joining.</summary>
     [HarmonyPrefix, HarmonyPatch(nameof(WaypointMapLayer.OnViewChangedServer),
         typeof(IServerPlayer), typeof(int), typeof(int), typeof(int), typeof(int))]
     public static bool OnViewChangedServer(WaypointMapLayer __instance, IServerPlayer fromPlayer)
@@ -28,8 +25,7 @@ public static class Patches
         return false;
     }
 
-    /// <summary>The game (and other mods) call this after every change, for the player who made it.</summary>
-    [HarmonyPrefix, HarmonyPatch("ResendWaypoints")] // private before 1.23
+    [HarmonyPrefix, HarmonyPatch("ResendWaypoints")]
     public static bool ResendWaypoints(WaypointMapLayer __instance)
     {
         if (SharedMap.Instance is not { } map) return true;
@@ -37,7 +33,6 @@ public static class Patches
         return false;
     }
 
-    /// <summary>Report the shared number in "Ok, waypoint nr. X added".</summary>
     [HarmonyPostfix, HarmonyPatch(nameof(WaypointMapLayer.AddWaypoint))]
     public static void AddWaypoint(WaypointMapLayer __instance, Waypoint waypoint, IServerPlayer player, ref int __result)
     {
@@ -68,7 +63,6 @@ public static class Patches
         Waypoint? target = map.Resolve(__instance, player, number, out string error);
         if (target == null)
         {
-            // The edit dialog changes the player's local copy right away, so send the real state again
             map.SendTo(__instance, player);
             __result = TextCommandResult.Success(error);
             return false;
@@ -135,7 +129,6 @@ public static class Patches
         return false;
     }
 
-    /// <summary>/tpwp, for players with the teleport privilege.</summary>
     [HarmonyPrefix, HarmonyPatch("OnCmdTpTo")]
     public static bool TeleportTo(WaypointMapLayer __instance, TextCommandCallingArgs args, ref TextCommandResult __result)
     {
@@ -144,7 +137,6 @@ public static class Patches
         IPlayer player = args.Caller.Player;
         var name = args.Parsers[0].GetValue() as string ?? "";
 
-        // Own waypoints first, so that "You died here" goes to your own grave
         Waypoint? target = map.VisibleTo(__instance, player)
             .Select(wp => map.AsSeenBy(wp, player))
             .Where(wp => wp.Title != null && wp.Title.StartsWith(name, StringComparison.InvariantCultureIgnoreCase))

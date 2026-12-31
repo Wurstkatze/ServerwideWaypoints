@@ -9,12 +9,6 @@ using Vintagestory.GameContent;
 
 namespace ServerwideWaypoints;
 
-/// <summary>
-/// Auto Map Markers only creates a marker if there is no similar one nearby, but it only looks at waypoints
-/// owned by the player who triggered it. Its "delete nearest marker" does the same. Both pick waypoints with
-/// the lambda <c>w => w.OwningPlayerUid == ServerPlayer.PlayerUID</c>, which is made to accept shared ones too.
-/// Everything else (radius, title, icon and color comparison) stays up to that mod.
-/// </summary>
 public static class AutoMapMarkersCompat
 {
     private const string ModId = "egocaribautomapmarkers";
@@ -53,7 +47,6 @@ public static class AutoMapMarkersCompat
         }
     }
 
-    /// <summary>The compiler puts a lambda inside method X into a method called something like &lt;X&gt;b__12_0.</summary>
     private static MethodInfo? OwnerFilter(Type? type, string method)
     {
         if (type == null) return null;
@@ -69,8 +62,6 @@ public static class AutoMapMarkersCompat
     {
         if (!__result && SharedMap.Instance is { } map) __result = map.IsShared(__0);
     }
-
-    // It removes a single waypoint: also remove that one's hidden copies, and log it like any other deletion
 
     private static void BeforeDelete(WaypointMapLayer ___WaypointMapLayer, out List<Waypoint>? __state) =>
         __state = ___WaypointMapLayer?.Waypoints.ToList();

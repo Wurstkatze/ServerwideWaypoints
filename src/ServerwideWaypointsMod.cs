@@ -7,7 +7,6 @@ namespace ServerwideWaypoints;
 
 public class Config
 {
-    /// <summary>true: everyone sees everyone's death marker. false: only the player who died sees it.</summary>
     public bool ShareDeathMarkers { get; set; } = true;
 }
 
@@ -41,7 +40,6 @@ public class ServerwideWaypointsMod : ModSystem
         }
         catch (Exception e)
         {
-            // Leave a broken file alone so the admin can fix the typo.
             api.Logger.Error("[ServerwideWaypoints] Could not read {0}, using defaults: {1}", ConfigFile, e.Message);
             return new Config();
         }

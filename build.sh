@@ -1,5 +1,4 @@
 #!/bin/sh
-# Usage: VINTAGE_STORY=/path/to/game ./build.sh   -> dist/ServerwideWaypoints_1.1.0.zip
 set -e
 cd "$(dirname "$0")"
 dotnet build -c Release -o bin/Release

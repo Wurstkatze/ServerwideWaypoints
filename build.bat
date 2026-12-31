@@ -1,6 +1,4 @@
 @echo off
-rem Builds the mod and packs it into dist\ServerwideWaypoints_<version>.zip
-rem Set VINTAGE_STORY first if the game is not in its default folder.
 setlocal
 cd /d "%~dp0"
 

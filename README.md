@@ -9,14 +9,13 @@ were offline when it was made. Server-side only: players do not need to install 
 - Existing waypoints of all players become shared as soon as the mod is installed.
 - Anyone can edit or delete any waypoint. Edits and deletions are written to the server's audit log,
   including a `/waypoint addati ...` command that recreates the old waypoint.
-- Copies (same block, same name), as made by Waypoint Together, are shown, edited and deleted as one.
+- Waypoints with the same name on the same block are shown, edited and deleted as one.
 - Other players' death markers show up as "X died here".
 - Waypoints keep their original owner in the savegame. Remove the mod and everyone has their own back.
 
 ## Install
 
 Put `ServerwideWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
-Remove Waypoint Together (Reborn) from the server and from all clients, otherwise it keeps making copies.
 
 ## Compatibility
 
@@ -28,8 +27,6 @@ Remove Waypoint Together (Reborn) from the server and from all clients, otherwis
 - Its "delete nearest marker" removes the nearest marker on the shared map, no matter who created it.
 - All players should use the same marker names, icons and colors. It only treats two markers as the same if
   all three match, so different settings lead to duplicates.
-
-**Waypoint Together (Reborn)** should be removed, see Install.
 
 ## Config
 

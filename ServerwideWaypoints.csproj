@@ -5,7 +5,6 @@
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
-    <!-- Set the VINTAGE_STORY environment variable to your game folder, e.g. %APPDATA%\Vintagestory -->
     <GameDir>$(VINTAGE_STORY)</GameDir>
   </PropertyGroup>
   <ItemGroup>
