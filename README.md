@@ -10,14 +10,16 @@ were offline when it was made. Server-side only: players do not need to install 
 - Anyone can edit or delete any waypoint. Edits and deletions are written to the server's audit log,
   including a `/waypoint addati ...` command that recreates the old waypoint.
 - Copies (same block, same name), as made by Waypoint Together, are shown, edited and deleted as one.
-- Other players' death markers show up as "<name> died here".
+- Other players' death markers show up as "X died here".
 - Waypoints keep their original owner in the savegame. Remove the mod and everyone has their own back.
 
 ## Install
+
 Put `CommunalWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
 Remove Waypoint Together (Reborn) from the server and from all clients, otherwise it keeps making copies.
 
 ## Compatibility
+
 **[Auto Map Markers](https://mods.vintagestory.at/automapmarkers)** (tested with 5.0.3) works together with this mod:
 
 - Markers it creates are shared with everyone, like any other waypoint.
@@ -30,8 +32,10 @@ Remove Waypoint Together (Reborn) from the server and from all clients, otherwis
 **Waypoint Together (Reborn)** should be removed, see Install.
 
 ## Config
+
 `ModConfig/CommunalWaypoints.json`: set `ShareDeathMarkers` to `false` to keep death markers private.
 
 ## Build
+
 Needs the .NET 10 SDK. Set `VINTAGE_STORY` to the game folder, then run `./build.sh`, or
 `dotnet build -c Release -o bin/Release` and zip `modinfo.json` and `CommunalWaypoints.dll`.
