@@ -8,7 +8,7 @@ using Vintagestory.API.Server;
 using Vintagestory.API.Util;
 using Vintagestory.GameContent;
 
-namespace CommunalWaypoints;
+namespace ServerwideWaypoints;
 
 /// <summary>
 /// The game already stores everybody's waypoints in one list on the server and only filters it by owner
@@ -141,7 +141,7 @@ public class SharedMap
             {
                 SendTo(layer, player);
             }
-        }, "communalwaypoints-broadcast");
+        }, "serverwidewaypoints-broadcast");
     }
 
     // ---- Finding the waypoint a player means ----
@@ -212,7 +212,7 @@ public class SharedMap
     {
         // Enough detail to recreate a waypoint that was deleted by mistake
         BlockPos pos = wp.Position.AsBlockPos;
-        api.Logger.Audit("[CommunalWaypoints] {0} {1} waypoint \"{2}\" of {3}: /waypoint addati {4} ={5} ={6} ={7} {8} {9} {2}",
+        api.Logger.Audit("[ServerwideWaypoints] {0} {1} waypoint \"{2}\" of {3}: /waypoint addati {4} ={5} ={6} ={7} {8} {9} {2}",
             player.PlayerName, action, wp.Title, PlayerName(wp.OwningPlayerUid),
             wp.Icon, pos.X, pos.Y, pos.Z, wp.Pinned, ColorUtil.Int2Hex(wp.Color));
     }

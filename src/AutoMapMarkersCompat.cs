@@ -7,7 +7,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
 
-namespace CommunalWaypoints;
+namespace ServerwideWaypoints;
 
 /// <summary>
 /// Auto Map Markers only creates a marker if there is no similar one nearby, but it only looks at waypoints
@@ -33,7 +33,7 @@ public static class AutoMapMarkersCompat
 
             if (add == null || delete == null || deleteNearest == null)
             {
-                api.Logger.Warning("[CommunalWaypoints] This version of Auto Map Markers is not supported. It still works, " +
+                api.Logger.Warning("[ServerwideWaypoints] This version of Auto Map Markers is not supported. It still works, " +
                                    "but may create a marker where another player already has one.");
                 return;
             }
@@ -45,11 +45,11 @@ public static class AutoMapMarkersCompat
                 prefix: new HarmonyMethod(typeof(AutoMapMarkersCompat), nameof(BeforeDelete)),
                 postfix: new HarmonyMethod(typeof(AutoMapMarkersCompat), nameof(AfterDelete)));
 
-            api.Logger.Notification("[CommunalWaypoints] Auto Map Markers now takes everyone's waypoints into account.");
+            api.Logger.Notification("[ServerwideWaypoints] Auto Map Markers now takes everyone's waypoints into account.");
         }
         catch (Exception e)
         {
-            api.Logger.Error("[CommunalWaypoints] Could not adapt Auto Map Markers: {0}", e);
+            api.Logger.Error("[ServerwideWaypoints] Could not adapt Auto Map Markers: {0}", e);
         }
     }
 

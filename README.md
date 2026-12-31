@@ -1,4 +1,4 @@
-# Communal Waypoints (Vintage Story 1.22.x)
+# Serverwide Waypoints (Vintage Story 1.22.x)
 
 !!! 100% AI slop !!! \
 Everything except these 2 lines were written by Claude. Be advised (:
@@ -15,7 +15,7 @@ were offline when it was made. Server-side only: players do not need to install 
 
 ## Install
 
-Put `CommunalWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
+Put `ServerwideWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
 Remove Waypoint Together (Reborn) from the server and from all clients, otherwise it keeps making copies.
 
 ## Compatibility
@@ -33,7 +33,7 @@ Remove Waypoint Together (Reborn) from the server and from all clients, otherwis
 
 ## Config
 
-`ModConfig/CommunalWaypoints.json`: set `ShareDeathMarkers` to `false` to keep death markers private.
+`ModConfig/ServerwideWaypoints.json`: set `ShareDeathMarkers` to `false` to keep death markers private.
 
 ## Build
 

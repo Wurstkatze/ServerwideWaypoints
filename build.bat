@@ -1,5 +1,5 @@
 @echo off
-rem Builds the mod and packs it into dist\CommunalWaypoints_<version>.zip
+rem Builds the mod and packs it into dist\ServerwideWaypoints_<version>.zip
 rem Set VINTAGE_STORY first if the game is not in its default folder.
 setlocal
 cd /d "%~dp0"
@@ -14,10 +14,10 @@ if not defined VERSION goto noversion
 dotnet build -c Release -o bin\Release
 if errorlevel 1 goto failed
 
-set "ZIP=dist\CommunalWaypoints_%VERSION%.zip"
+set "ZIP=dist\ServerwideWaypoints_%VERSION%.zip"
 if not exist dist mkdir dist
 if exist "%ZIP%" del "%ZIP%"
-"%SystemRoot%\System32\tar.exe" -a -c -f "%ZIP%" -C bin\Release modinfo.json CommunalWaypoints.dll CommunalWaypoints.pdb
+"%SystemRoot%\System32\tar.exe" -a -c -f "%ZIP%" -C bin\Release modinfo.json ServerwideWaypoints.dll ServerwideWaypoints.pdb
 if errorlevel 1 goto failed
 
 echo.

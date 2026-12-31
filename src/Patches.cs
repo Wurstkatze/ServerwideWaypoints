@@ -9,7 +9,7 @@ using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
 
-namespace CommunalWaypoints;
+namespace ServerwideWaypoints;
 
 /// <summary>Replaces the "only your own waypoints" parts of the game's server-side waypoint code.</summary>
 [HarmonyPatch(typeof(WaypointMapLayer))]

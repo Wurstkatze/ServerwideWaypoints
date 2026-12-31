@@ -3,7 +3,7 @@ using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 
-namespace CommunalWaypoints;
+namespace ServerwideWaypoints;
 
 public class Config
 {
@@ -11,10 +11,10 @@ public class Config
     public bool ShareDeathMarkers { get; set; } = true;
 }
 
-public class CommunalWaypointsMod : ModSystem
+public class ServerwideWaypointsMod : ModSystem
 {
-    private const string ConfigFile = "CommunalWaypoints.json";
-    private const string HarmonyId = "communalwaypoints";
+    private const string ConfigFile = "ServerwideWaypoints.json";
+    private const string HarmonyId = "serverwidewaypoints";
 
     private Harmony? harmony;
 
@@ -25,10 +25,10 @@ public class CommunalWaypointsMod : ModSystem
         SharedMap.Instance = new SharedMap(api, LoadConfig(api));
 
         harmony = new Harmony(HarmonyId);
-        harmony.PatchAll(typeof(CommunalWaypointsMod).Assembly);
+        harmony.PatchAll(typeof(ServerwideWaypointsMod).Assembly);
         AutoMapMarkersCompat.Apply(api, harmony);
 
-        api.Logger.Notification("[CommunalWaypoints] Active: all waypoints are shared with all players.");
+        api.Logger.Notification("[ServerwideWaypoints] Active: all waypoints are shared with all players.");
     }
 
     private static Config LoadConfig(ICoreServerAPI api)
@@ -42,7 +42,7 @@ public class CommunalWaypointsMod : ModSystem
         catch (Exception e)
         {
             // Leave a broken file alone so the admin can fix the typo.
-            api.Logger.Error("[CommunalWaypoints] Could not read {0}, using defaults: {1}", ConfigFile, e.Message);
+            api.Logger.Error("[ServerwideWaypoints] Could not read {0}, using defaults: {1}", ConfigFile, e.Message);
             return new Config();
         }
     }
