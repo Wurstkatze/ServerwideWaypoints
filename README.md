@@ -1,6 +1,6 @@
 # Communal Waypoints (Vintage Story 1.22.x)
 
-!!! 100% AI slop !!!
+!!! 100% AI slop !!! \
 Everything except these 2 lines were written by Claude. Be advised (:
 
 One shared map. Every waypoint is stored on the server and shown to every player, including players who
