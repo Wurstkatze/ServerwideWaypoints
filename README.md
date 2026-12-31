@@ -1,14 +1,13 @@
 # Serverwide Waypoints (Vintage Story 1.22.x)
 
 !!! 100% AI slop !!! \
-Everything except these 2 lines were written by Claude. Be advised (:
+Almost everything was written by Claude. Be advised (:
 
 One shared map. Every waypoint is stored on the server and shown to every player, including players who
 were offline when it was made. Server-side only: players do not need to install anything.
 
 - Existing waypoints of all players become shared as soon as the mod is installed.
-- Anyone can edit or delete any waypoint. Edits and deletions are written to the server's audit log,
-  including a `/waypoint addati ...` command that recreates the old waypoint.
+- Anyone can edit or delete any waypoint. Edits and deletions are written to the server's audit log, including a `/waypoint addati ...` command that recreates the old waypoint.
 - Waypoints with the same name on the same block are shown, edited and deleted as one.
 - Other players' death markers show up as "X died here".
 - Waypoints keep their original owner in the savegame. Remove the mod and everyone has their own back.
@@ -36,5 +35,5 @@ Put `ServerwideWaypoints_1.1.0.zip` into the server's `Mods` folder and restart.
 
 Needs the .NET 10 SDK. The finished mod ends up in `dist`.
 
-- Windows: run `build.bat`. If the game is not in `%APPDATA%\Vintagestory`, set `VINTAGE_STORY` to its folder first.
-- Linux: set `VINTAGE_STORY` to the game folder, then run `./build.sh`.
+Run `build.bat` (on Windows).
+If the game is not in `%APPDATA%\Vintagestory`, set `VINTAGE_STORY` to its folder first.
