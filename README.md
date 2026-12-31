@@ -37,5 +37,7 @@ Remove Waypoint Together (Reborn) from the server and from all clients, otherwis
 
 ## Build
 
-Needs the .NET 10 SDK. Set `VINTAGE_STORY` to the game folder, then run `./build.sh`, or
-`dotnet build -c Release -o bin/Release` and zip `modinfo.json` and `CommunalWaypoints.dll`.
+Needs the .NET 10 SDK. The finished mod ends up in `dist`.
+
+- Windows: run `build.bat`. If the game is not in `%APPDATA%\Vintagestory`, set `VINTAGE_STORY` to its folder first.
+- Linux: set `VINTAGE_STORY` to the game folder, then run `./build.sh`.
